@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un regalo para ti</title>
+<meta name="claude:search" content="Caja de regalo virtual interactiva. Se toca tres veces para abrirla, salta confeti y aparece un vale para una tarde juntos.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:90vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:20px;background:#2b1842;color:#fbeff4;font:20px/1.6 Gloock,serif;text-align:center}
+#caja{position:relative;width:200px;height:190px;border:0;background:none;cursor:pointer}
+.base,.tapa{position:absolute;left:10px;right:10px;background:#d8476b}
+.base{bottom:0;height:125px;border-radius:0 0 10px 10px}
+.tapa{left:0;right:0;top:25px;height:44px;border-radius:8px;background:#e8607f;transition:.7s}
+.base::after,.tapa::after{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:#ffd93d}
+.abierta .tapa{transform:translateY(-70px) rotate(-18deg)}
+.tiembla{animation:t .4s}
+@keyframes t{25%{rotate:-7deg}75%{rotate:7deg}}
+#vale{background:#fbeff4;color:#2b1842;border:2px dashed #d8476b;border-radius:14px;padding:22px;max-width:22rem}
+.c{position:fixed;width:9px;height:14px;top:45%;left:50%;pointer-events:none;transition:1.6s cubic-bezier(.2,.7,.4,1)}
+</style>
+</head>
+<body>
+<div id="guia">Tienes un regalo. Tócalo tres veces</div>
+<button id="caja" aria-label="Abrir el regalo"><span class="base"></span><span class="tapa"></span></button>
+<div id="vale" hidden>Vale por una tarde juntos, con tu comida favorita<br><small>Para cuando tú quieras</small></div>
+<script>
+const caja=document.getElementById('caja');let n=0;
+caja.onclick=()=>{if(n>=3)return;n++;caja.classList.remove('tiembla');void caja.offsetWidth;caja.classList.add('tiembla');
+ if(n<3){document.getElementById('guia').textContent=n===1?'Dos más':'Una más';return;}
+ caja.classList.add('abierta');document.getElementById('vale').hidden=false;document.getElementById('guia').textContent='Es para ti';
+ for(let i=0;i<60;i++){const p=document.createElement('i');p.className='c';p.style.background=['#ffd93d','#5aa9ff','#ff5c5c','#fff'][i%4];document.body.appendChild(p);
+  setTimeout(()=>{p.style.transform=`translate(${(Math.random()-.5)*360}px,${(Math.random()-.6)*600}px) rotate(${Math.random()*720}deg)`;p.style.opacity=0},30);setTimeout(()=>p.remove(),1800);}};
+</script>
+</body>
+</html>
